@@ -47,6 +47,10 @@ lib/
   group-calculator.ts       # Lógica de cálculo de posiciones
 ```
 
+## Demo
+
+**[darconf-skills-wc2026.vercel.app](https://darconf-skills-wc2026.vercel.app/)**
+
 ## Correr en desarrollo
 
 ```bash

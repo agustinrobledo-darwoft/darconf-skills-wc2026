@@ -149,6 +149,11 @@ export function WorldCupApp() {
         }}
       >
         FIFA World Cup 2026 · 48 equipos · 12 grupos · 104 partidos
+        <br />
+        <br />
+        <span style={{ color: "var(--gold)", opacity: 0.7 }}>
+          Hecho por Agustin Robledo
+        </span>
       </footer>
     </div>
   );
