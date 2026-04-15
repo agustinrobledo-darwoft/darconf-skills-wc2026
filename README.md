@@ -6,9 +6,9 @@ Una aplicación web para predecir resultados del Mundial FIFA 2026 (USA, México
 
 Este repositorio no es solo una app de fixture — es un caso de estudio práctico sobre cómo usar **skills de Claude Code** para acelerar y estructurar el desarrollo de software. La app fue construida end-to-end aplicando un flujo de skills encadenadas:
 
-1. **`/grill-me`** — el asistente interroga al desarrollador para clarificar el problema, los usuarios objetivo y las restricciones del proyecto antes de escribir una línea de código
-2. **`/write-a-prd`** — genera un Product Requirements Document a partir de las respuestas anteriores, dejando en claro qué se va a construir y por qué
-3. **`/prd-to-plan`** — convierte el PRD en un plan técnico de implementación con tareas concretas
+1. **`/grill-me`** — interroga al desarrollador sobre cada aspecto del plan hasta alcanzar una comprensión compartida, haciendo una pregunta a la vez
+2. **`/write-a-prd`** — genera un PRD (Product Requirements Document: documento que describe el problema, la solución, las user stories y las decisiones técnicas) entrevistando al usuario y explorando el repo
+3. **`/prd-to-plan`** — convierte el PRD en fases de implementación usando vertical slices (tracer bullets), guardando el plan en `./plans/`
 4. **`frontend-design` (Anthropic)** — skill de diseño frontend que guía las decisiones de UI/UX durante la implementación
 
 La idea es aprender haciendo: construir algo concreto mientras se experimenta con las capacidades del asistente.
