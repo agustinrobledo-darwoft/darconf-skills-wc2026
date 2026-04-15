@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DARCONF World Cup 2026 - Fixture de Predicciones
 
-## Getting Started
+Una aplicación web para predecir resultados del Mundial FIFA 2026 (USA, México y Canadá), construida como **proyecto de ejemplo para explorar el uso de skills en desarrollo asistido por IA con Claude Code**.
 
-First, run the development server:
+## Propósito del proyecto
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Este repositorio no es solo una app de fixture — es un caso de estudio práctico sobre cómo usar **skills de Claude Code** para acelerar y estructurar el desarrollo de software. La app fue construida end-to-end aplicando un flujo de skills encadenadas:
+
+1. **`/grill-me`** — el asistente interroga al desarrollador para clarificar el problema, los usuarios objetivo y las restricciones del proyecto antes de escribir una línea de código
+2. **`/write-a-prd`** — genera un Product Requirements Document a partir de las respuestas anteriores, dejando en claro qué se va a construir y por qué
+3. **`/prd-to-plan`** — convierte el PRD en un plan técnico de implementación con tareas concretas
+4. **`frontend-design` (Anthropic)** — skill de diseño frontend que guía las decisiones de UI/UX durante la implementación
+
+La idea es aprender haciendo: construir algo concreto mientras se experimenta con las capacidades del asistente.
+
+## Qué hace la aplicación
+
+Permite ingresar predicciones de resultados para los 104 partidos de la fase de grupos del Mundial 2026 y calcula la tabla de posiciones en tiempo real según las reglas FIFA:
+
+- 3 puntos por victoria, 1 por empate, 0 por derrota
+- Desempate por diferencia de goles y goles a favor
+- 12 grupos de 4 equipos (48 selecciones en total)
+- Persistencia automática en `localStorage`
+- Interfaz completamente en español
+
+## Stack tecnológico
+
+- **Next.js 16** con App Router
+- **React 19**
+- **TypeScript 5**
+- **Tailwind CSS 4**
+- **flag-icons** para banderas de países
+
+## Estructura principal
+
+```
+app/
+  page.tsx                  # Entry point
+components/
+  WorldCupApp.tsx           # Contenedor principal con navegación por tabs
+  GroupCard.tsx             # Tarjeta de grupo con partidos y tabla de posiciones
+data/
+  groups.ts                 # 12 grupos, 48 equipos y 104 partidos
+  teams.ts                  # Metadata de equipos (nombre, bandera, código)
+lib/
+  predictions-store.ts      # Hook de estado con sincronización a localStorage
+  group-calculator.ts       # Lógica de cálculo de posiciones
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Correr en desarrollo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Abrir [http://localhost:3000](http://localhost:3000) en el navegador.
