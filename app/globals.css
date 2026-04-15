@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
+/* ── Design tokens ───────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pitch:        #07090f;
+  --surface:      #0c0f1d;
+  --surface-2:    #111527;
+  --gold:         #c8a84b;
+  --gold-light:   #e5c76b;
+  --gold-dim:     rgba(200, 168, 75, 0.15);
+  --crimson:      #c41230;
+  --text:         #ede8d5;
+  --text-muted:   #6a6c82;
+  --border:       rgba(255, 255, 255, 0.07);
+  --border-gold:  rgba(200, 168, 75, 0.35);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pitch:        var(--pitch);
+  --color-surface:      var(--surface);
+  --color-surface-2:    var(--surface-2);
+  --color-gold:         var(--gold);
+  --color-gold-light:   var(--gold-light);
+  --color-crimson:      var(--crimson);
+  --color-wc-text:      var(--text);
+  --color-muted:        var(--text-muted);
+  --font-display:       var(--font-barlow-condensed);
+  --font-body:          var(--font-barlow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--pitch);
+  color: var(--text);
+  font-family: var(--font-body, sans-serif);
+  min-height: 100vh;
+}
+
+/* ── Pitch texture background ────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes header-reveal {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-header {
+  animation: header-reveal 0.5s ease both;
+}
+
+.group-card {
+  animation: fade-up 0.45s ease both;
+  animation-delay: calc(var(--card-index, 0) * 38ms);
+}
+
+/* ── Tab indicator ───────────────────────────────────────── */
+.tab-active {
+  color: var(--gold);
+  position: relative;
+}
+.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+
+/* ── Card hover ──────────────────────────────────────────── */
+.group-card-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    border-color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.group-card-inner:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(200, 168, 75, 0.09);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--pitch); }
+::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #1e2236; }
+
+/* ── Divider ─────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Gold accent line ────────────────────────────────────── */
+.gold-line {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+
+/* ── Score input ─────────────────────────────────────────── */
+.score-input {
+  width: 2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-barlow-condensed);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  padding: 2px 0;
+  outline: none;
+  -moz-appearance: textfield;
+  transition: border-color 0.15s ease;
+}
+.score-input::-webkit-outer-spin-button,
+.score-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.score-input:focus {
+  border-color: var(--gold);
+  background: rgba(200, 168, 75, 0.08);
 }
